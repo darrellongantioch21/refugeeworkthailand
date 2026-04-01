@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Village to Varsity — Mae Sai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-black: #1A1714;
+    --charcoal: #2C2926;
+    --cream: #F5F0EA;
+    --warm-white: #FAF8F5;
+    --clay: #A0674B;
+    --amber: #C48A3F;
+    --olive: #6B7F5E;
+    --sage: #8A9E7B;
+    --sand: #E8DFD4;
+    --stone: #B8AFA5;
+    --muted: #6B6560;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--warm-black);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .data  { font-family: 'DM Sans', sans-serif; }
+
+  .label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--clay);
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 36px;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--warm-black);
+    padding: 108px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,138,63,0.09) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,127,94,0.07) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero .label { color: var(--amber); }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--stone);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 62px);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--cream);
+    max-width: 700px;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--amber); }
+  .hero-sub-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--stone);
+    margin-bottom: 32px;
+  }
+  .hero-desc {
+    font-size: 16.5px;
+    color: var(--stone);
+    max-width: 560px;
+    line-height: 1.72;
+    margin-bottom: 48px;
+  }
+  .hero-desc strong { color: var(--cream); font-weight: 500; }
+  .hero-rule {
+    width: 48px; height: 2px;
+    background: var(--clay);
+    margin-bottom: 28px;
+  }
+  .hero-byline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--stone);
+  }
+  .hero-byline strong { color: var(--cream); font-weight: 500; }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    background: var(--sand);
+    border-top: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+    padding: 52px 0;
+    opacity: 1; transform: none;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-item {
+    padding-right: 36px;
+    border-right: 1px solid var(--stone);
+  }
+  .stat-item:last-child { border-right: none; padding-right: 0; padding-left: 36px; }
+  .stat-item:nth-child(2) { padding-left: 36px; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num em { font-style: normal; color: var(--clay); }
+  .stat-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 170px;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 80px 0;
+  }
+  section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 3.8vw, 36px);
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--charcoal);
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+  section h2 em { font-style: italic; color: var(--clay); }
+  section p {
+    font-size: 16px;
+    line-height: 1.76;
+    color: var(--charcoal);
+    max-width: 640px;
+    margin-bottom: 18px;
+  }
+  section p:last-of-type { margin-bottom: 0; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--amber);
+    background: var(--cream);
+    padding: 28px 32px;
+    margin: 36px 0;
+    max-width: 620px;
+  }
+  .pull-quote p {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 100%;
+  }
+  .pull-quote .attr {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── PROFILE TABLE ── */
+  .profile-table {
+    width: 100%;
+    max-width: 680px;
+    border-collapse: collapse;
+    margin-top: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+  }
+  .profile-table thead tr {
+    background: var(--charcoal);
+  }
+  .profile-table thead th {
+    text-align: left;
+    padding: 12px 16px;
+    color: var(--cream);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .profile-table tbody tr { border-bottom: 1px solid var(--sand); }
+  .profile-table tbody tr:nth-child(odd) { background: var(--cream); }
+  .profile-table tbody tr:nth-child(even) { background: var(--warm-white); }
+  .profile-table td {
+    padding: 11px 16px;
+    color: var(--charcoal);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .profile-table td:first-child {
+    font-weight: 600;
+    color: var(--warm-black);
+    width: 38%;
+    white-space: nowrap;
+  }
+
+  /* ── JOURNEY STAGES ── */
+  .stages-section { background: var(--cream); }
+  .stage-block {
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .stage-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .stage-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .stage-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sand);
+    min-width: 48px;
+    padding-top: 4px;
+  }
+  .stage-num.s1 { color: rgba(107,127,94,0.35); }
+  .stage-num.s2 { color: rgba(196,138,63,0.35); }
+  .stage-num.s3 { color: rgba(160,103,75,0.35); }
+
+  .stage-title-wrap .stage-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stage-num.s1 + .stage-title-wrap .stage-tag { color: var(--olive); }
+  .stage-num.s2 + .stage-title-wrap .stage-tag { color: var(--amber); }
+  .stage-num.s3 + .stage-title-wrap .stage-tag { color: var(--clay); }
+
+  .stage-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.25;
+  }
+
+  .stage-body p {
+    font-size: 15.5px;
+    line-height: 1.74;
+    color: var(--charcoal);
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+
+  .stage-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  .pill {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 2px;
+    line-height: 1;
+  }
+  .pill.olive { background: rgba(107,127,94,0.1); color: var(--olive); }
+  .pill.amber { background: rgba(196,138,63,0.1); color: #9A6820; }
+  .pill.clay  { background: rgba(160,103,75,0.1); color: var(--clay); }
+
+  .cost-table {
+    width: 100%;
+    max-width: 600px;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    margin-top: 20px;
+  }
+  .cost-table thead tr { background: var(--warm-black); }
+  .cost-table thead th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--cream);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .cost-table tbody tr { border-bottom: 1px solid var(--sand); }
+  .cost-table tbody tr:nth-child(odd)  { background: var(--warm-white); }
+  .cost-table tbody tr:nth-child(even) { background: var(--cream); }
+  .cost-table td {
+    padding: 10px 14px;
+    color: var(--charcoal);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .cost-table td:first-child { font-weight: 500; color: var(--warm-black); width: 42%; }
+  .cost-table td:last-child { color: var(--muted); font-size: 12.5px; }
+  .cost-tbd { color: var(--stone); font-style: italic; }
+
+  /* ── INSIGHT CARDS ── */
+  .insight-section { background: var(--warm-white); }
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--sand);
+    border: 1px solid var(--sand);
+    margin-top: 40px;
+  }
+  .insight-cell {
+    background: var(--warm-white);
+    padding: 30px 30px 26px;
+  }
+  .insight-cell .ic-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 10px;
+  }
+  .insight-cell h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .insight-cell p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.68;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* ── PARTNERSHIP ── */
+  .partnership-section { background: var(--cream); }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+    margin-bottom: 2px;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .tl-period {
+    background: var(--charcoal);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tl-period .tl-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .tl-period .tl-unit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.5px;
+  }
+  .tl-content {
+    padding: 24px 28px;
+  }
+  .tl-content h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    letter-spacing: 0.2px;
+  }
+  .tl-content ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tl-content li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .tl-content li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--stone);
+    font-size: 12px;
+  }
+
+  /* ── URGENCY BAND ── */
+  .urgency {
+    background: var(--charcoal);
+    padding: 56px 0;
+    opacity: 1; transform: none;
+  }
+  .urgency .label { color: var(--amber); }
+  .urgency h3 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 400;
+    color: var(--cream);
+    max-width: 620px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .urgency p {
+    font-size: 15px;
+    color: var(--stone);
+    max-width: 600px;
+    line-height: 1.72;
+    margin-bottom: 0;
+  }
+  .urgency p strong { color: var(--cream); font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--warm-white); padding: 80px 0 100px; }
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--amber); }
+  .cta-body {
+    font-size: 16.5px;
+    line-height: 1.74;
+    color: var(--charcoal);
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+  .cta-card {
+    background: var(--warm-black);
+    padding: 44px 48px;
+    max-width: 560px;
+  }
+  .cta-card .cta-intro {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .cta-card a {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--amber);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+  }
+  .cta-card a:hover { color: var(--cream); }
+  .cta-card .cta-note {
+    font-size: 14px;
+    color: var(--stone);
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+  .cta-divider {
+    height: 1px;
+    background: rgba(184,175,165,0.2);
+    margin: 24px 0;
+  }
+  .cta-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .cta-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--stone);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--warm-black);
+    border-top: 1px solid rgba(184,175,165,0.12);
+    padding: 32px 0;
+    text-align: center;
+  }
+  footer p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(184,175,165,0.45);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    section { padding: 60px 0; }
+    .stat-grid { grid-template-columns: 1fr; gap: 28px; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--stone); padding: 0 0 24px 0 !important; }
+    .stat-item:last-child { border-bottom: none; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .tl-period { padding: 16px 20px; flex-direction: row; gap: 12px; align-items: center; }
+    .cta-card { padding: 32px 24px; }
+    .stage-header { flex-direction: column; gap: 8px; }
+    .stage-num { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" style="opacity:1;transform:none;">
+  <div class="container">
+    <span class="label">Field Report · Mae Sai, Thailand · 2026</span>
+    <p class="hero-eyebrow">Post-Trip Report</p>
+    <h1>From Village<br><em>to Varsity</em></h1>
+    <p class="hero-sub-title">The journey of refugee teenagers from Myanmar in Mae Sai, Thailand</p>
+    <p class="hero-desc">Fifteen young people displaced by civil war are living together in a rented house in Mae Sai and doing something quietly remarkable: building an education from the ground up — second-hand books, Zoom classes, and each other. <strong>Four of them have already passed the GED.</strong> This report maps how they got here, and what it will take to see them through.</p>
+    <div class="hero-rule"></div>
+    <p class="hero-byline">Curated by <strong>Darrell Ong</strong> · Independent Connector &amp; Missions Mobiliser</p>
+  </div>
+</div>
+
+<!-- STAT ROW -->
+<div class="stat-row">
+  <div class="container">
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num serif">~15</div>
+        <div class="stat-desc data">Young refugees living together in a single rented house, Mae Sai</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num serif">4<em> passed</em></div>
+        <div class="stat-desc data">GED examinations in Q4 2025 — now exploring Thai university options</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num serif">2<em>+ cycles</em></div>
+        <div class="stat-desc data">Minimum partner commitment needed to see students through to graduation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKGROUND -->
+<section class="reveal">
+  <div class="container">
+    <span class="label">Background &amp; Context</span>
+    <h2>They are not economic migrants.<br>They are refugees from a civil war.</h2>
+    <p>Since the military coup of February 2021, Myanmar has been engulfed in violent conflict. Airstrikes on villages. Mass detention. The destruction of civilian infrastructure. By early 2024, over 2.6 million people had been displaced within Myanmar alone, with thousands more crossing into neighbouring countries.</p>
+    <p>Mae Sai — Thailand's northernmost town, sitting directly on the border with Myanmar's Shan State — has become one of the key settlement points for displaced communities. Thailand does not recognise refugees as a legal category. Most arrivals are classified as irregular migrants, leaving them without formal protection, without access to state education, and without the right to work legally.</p>
+    <p>The group we visited lives in a rented house. No camp. No institutional support structure. Just fifteen young people who have decided, against every structural obstacle, to pursue an education.</p>
+
+    <div class="pull-quote">
+      <p>"The structural barriers aren't about motivation or ability. They are legal, financial, and logistical. And they are solvable."</p>
+    </div>
+
+    <table class="profile-table data">
+      <thead>
+        <tr>
+          <th>Profile Item</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Total residents</td><td>~15 individuals</td></tr>
+        <tr><td>Age range</td><td>3 yrs old · 10 yrs old · then 13–26 yrs old</td></tr>
+        <tr><td>Household head</td><td>26-year-old young woman; mother to a 3-year-old; husband works overseas</td></tr>
+        <tr><td>Country of origin</td><td>Myanmar — displaced by civil war</td></tr>
+        <tr><td>Legal status in Thailand</td><td>Undocumented — not formally recognised as refugees</td></tr>
+        <tr><td>GED status</td><td>4 passed in Q4 2025; others at various stages of preparation</td></tr>
+        <tr><td>University readiness</td><td>4 GED graduates assessed as academically suitable for university</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section class="stages-section reveal">
+  <div class="container">
+    <span class="label">The Three-Stage Journey</span>
+    <h2>From preparation to graduation — and the gaps at every step.</h2>
+    <p style="margin-bottom:48px;">The students' educational journey unfolds across three distinct phases, each with its own challenges, costs, and support needs. Understanding all three is essential to understanding what meaningful partnership looks like.</p>
+
+    <!-- STAGE 1 -->
+    <div class="stage-block">
+      <div class="stage-header">
+        <div class="stage-num s1 serif">01</div>
+        <div class="stage-title-wrap">
+          <div class="stage-tag">Stage One</div>
+          <div class="stage-title serif">Pre-GED — Preparing Against the Odds</div>
+        </div>
+      </div>
+      <div class="stage-body">
+        <p>Without access to Thai public schools or accredited tutoring centres, the students have built their own learning ecosystem inside a rented house. It is informal, resourceful, and — remarkably — working.</p>
+        <div class="stage-pills">
+          <span class="pill olive">Self-study · second-hand textbooks</span>
+          <span class="pill olive">Zoom lessons · local &amp; overseas volunteers</span>
+          <span class="pill olive">Peer tutoring · led by the 4 GED graduates</span>
+          <span class="pill olive">Telegram networks · shared resources</span>
+        </div>
+        <p>The house has a chore roster and a study timetable on the wall. These are young people who have created structure for themselves in the middle of profound uncertainty. The peer-tutoring model — where the four who have passed the GED teach those still preparing — is the heartbeat of the learning community. It should be formalised and resourced, not replaced.</p>
+        <p style="color:var(--clay);font-size:14.5px;font-weight:500;">Key gaps: Unstable internet · no dedicated study space · emotional stress from displacement · no structured curriculum or consistent assessment</p>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="stage-block">
+      <div class="stage-header">
+        <div class="stage-num s2 serif">02</div>
+        <div class="stage-title-wrap">
+          <div class="stage-tag">Stage Two</div>
+          <div class="stage-title serif">The GED — A Logistical Marathon</div>
+        </div>
+      </div>
+      <div class="stage-body">
+        <p>The GED is four subjects — English, Math, Science, Social Studies — with a passing mark of 145 out of 200 per subject. For these students, sitting the exam is not simply a matter of walking into a test room. The nearest centre is 60 kilometres away in Chiang Rai, and their visa situation turns a straightforward exam trip into a multi-day, multi-border operation.</p>
+
+        <div class="stage-pills">
+          <span class="pill amber">Rent a car · Mae Sai → Chiang Rai</span>
+          <span class="pill amber">Stay with Myanmar university students from Mae Sot</span>
+          <span class="pill amber">Take 2 subjects · exit Thailand · re-enter · take 2 more</span>
+          <span class="pill amber">~60 THB per border exit &amp; re-entry</span>
+        </div>
+
+        <p>The 7-day visa limitation means students cannot sit all four subjects in a single visit. They must leave the country between exam sessions — adding days of travel, cost, and the very real risk that border complications prevent re-entry in time. For undocumented refugees, every border crossing carries weight.</p>
+
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Cost Item</th>
+              <th>Estimated</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GED exam fees (4 subjects)</td>
+              <td>~12,000 THB</td>
+              <td>~3,000 THB per subject</td>
+            </tr>
+            <tr>
+              <td>Car rental to Chiang Rai</td>
+              <td class="cost-tbd">To confirm</td>
+              <td>Shared among group</td>
+            </tr>
+            <tr>
+              <td>Accommodation</td>
+              <td class="cost-tbd">Partial cost</td>
+              <td>Hosted by Mae Sot peers</td>
+            </tr>
+            <tr>
+              <td>Food (multi-day)</td>
+              <td class="cost-tbd">To confirm</td>
+              <td>Several days required</td>
+            </tr>
+            <tr>
+              <td>Visa exit &amp; re-entry</td>
+              <td>~60 THB/crossing</td>
+              <td>Mandatory per visa limit</td>
+            </tr>
+            <tr>
+              <td><strong>Total per student</strong></td>
+              <td><strong>Under review</strong></td>
+              <td>Team to confirm full figures</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="stage-block">
+      <div class="stage-header">
+        <div class="stage-num s3 serif">03</div>
+        <div class="stage-title-wrap">
+          <div class="stage-tag">Stage Three</div>
+          <div class="stage-title serif">Post-GED — Into University and Beyond</div>
+        </div>
+      </div>
+      <div class="stage-body">
+        <p>Several Thai private universities and English-medium programmes accept GED qualifications in place of Thai secondary credentials. This pathway is real — but it is not automatic. Students without valid documentation face additional barriers at the enrolment stage, and gaining a place is only the beginning.</p>
+        <p>Sustaining a student through two to four years of university — without legal status, without family financial support, without a safety net — requires sustained, multi-dimensional support. What does that look like?</p>
+        <div class="stage-pills">
+          <span class="pill clay">Tuition &amp; living expenses</span>
+          <span class="pill clay">Legal / visa support</span>
+          <span class="pill clay">Academic mentoring</span>
+          <span class="pill clay">Psychosocial care</span>
+          <span class="pill clay">Safeguarding for younger household members</span>
+        </div>
+        <p>After graduation, the risks sharpen. Without documentation, these young people cannot enforce labour rights or report exploitation. Research consistently links undocumented status with vulnerability to human trafficking, forced labour, and debt cycles. Education reduces these risks — but it does not eliminate them without accompanying legal and employment pathway support. This is why we are asking partners to commit to at least two full academic cycles, not a one-time contribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="insight-section reveal">
+  <div class="container">
+    <span class="label">Key Insights</span>
+    <h2>What we learned from this visit.</h2>
+    <p>Four things stood out clearly — and they matter for how any partner frames their involvement.</p>
+    <div class="insight-grid">
+      <div class="insight-cell">
+        <div class="ic-label">Insight 01</div>
+        <h4>Motivation is not the constraint</h4>
+        <p>Every barrier this group faces is external — legal status, financial access, logistical complexity. The students are organised, disciplined, and ready. What they lack is infrastructure, not will.</p>
+      </div>
+      <div class="insight-cell">
+        <div class="ic-label">Insight 02</div>
+        <h4>The peer community they've built is real — and fragile</h4>
+        <p>The peer-tutoring model works. It is also resource-thin and dependent on informal goodwill. The right partner formalises and supports this structure rather than replacing it.</p>
+      </div>
+      <div class="insight-cell">
+        <div class="ic-label">Insight 03</div>
+        <h4>Education is a protection mechanism, not just an aspiration</h4>
+        <p>Research from the Thai–Myanmar border is clear: young people without education are significantly more vulnerable to trafficking and labour exploitation. Supporting their studies is, concretely, protecting them.</p>
+      </div>
+      <div class="insight-cell">
+        <div class="ic-label">Insight 04</div>
+        <h4>Small, targeted support unlocks disproportionate impact</h4>
+        <p>The cost of helping a student through GED exams and into university is modest. The return — in terms of safety, stability, and a life built with dignity — is lasting and generative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIP TIMELINE -->
+<section class="partnership-section reveal">
+  <div class="container">
+    <span class="label">Opportunities for Partnership</span>
+    <h2>There are clear entry points at every stage of the journey.</h2>
+    <p style="margin-bottom: 36px;">Support needs evolve as students progress. The most impactful partners will engage across more than one phase — ideally committing to at least two academic cycles from the outset.</p>
+
+    <div class="timeline-item">
+      <div class="tl-period">
+        <div class="tl-num serif">0–12</div>
+        <div class="tl-unit data">months</div>
+      </div>
+      <div class="tl-content">
+        <h4>SHORT-TERM — Foundation Building</h4>
+        <ul>
+          <li>GED preparation support — materials, structured tutoring, reliable internet</li>
+          <li>Exam funding — fees, transport to Chiang Rai, accommodation, food</li>
+          <li>Accompanied travel with students during exam week</li>
+          <li>Basic welfare support for the household (including the 3- and 10-year-olds)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-period">
+        <div class="tl-num serif">1–3</div>
+        <div class="tl-unit data">years</div>
+      </div>
+      <div class="tl-content">
+        <h4>MID-TERM — University Pathway</h4>
+        <ul>
+          <li>University scholarships covering tuition and living expenses</li>
+          <li>Academic mentorship and study support through degree programmes</li>
+          <li>Legal and documentation assistance — visa status, student ID, UNHCR registration</li>
+          <li>Psychosocial support and community connection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-period">
+        <div class="tl-num serif">3–5<span style="font-size:20px">+</span></div>
+        <div class="tl-unit data">years</div>
+      </div>
+      <div class="tl-content">
+        <h4>LONG-TERM — Sustainable Independence</h4>
+        <ul>
+          <li>Job placement pipelines with ethical employers</li>
+          <li>Anti-exploitation support at the point of entering the workforce</li>
+          <li>Alumni network — students who graduate becoming mentors for the next cohort</li>
+          <li>Replication of this model for others in similar contexts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY BAND -->
+<div class="urgency">
+  <div class="container">
+    <span class="label">Why Now</span>
+    <h3>Four students have already passed. The window to build on that momentum is open — but it won't stay open without support.</h3>
+    <p>The four GED graduates are actively exploring university options. The remaining students are mid-preparation. The infrastructure of peer learning and shared discipline that this group has built is real and working. <strong>What is missing is the financial and logistical scaffolding to carry them through the next stage.</strong> Early partnerships — established now — will shape whether these students make it into university at all.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="container">
+    <span class="label">Get In Touch</span>
+    <h2>If this story has stayed with you, <em>let's talk.</em></h2>
+    <p class="cta-body">I'm an independent connector, not a fundraiser. I visited this community, saw what they have built, and believe they deserve better-resourced support. I'm happy to share full materials, make introductions to the right people on the ground, or simply have a first conversation about what partnership could look like for your organisation. No pressure. Just a real conversation about real people.</p>
+
+    <div class="cta-card">
+      <p class="cta-intro">Reach out directly</p>
+      <a href="mailto:darrellong92@gmail.com">darrellong92@gmail.com</a>
+      <p class="cta-note">I'll respond personally. Depending on where your interests lie, I can connect you with the team on the ground, share detailed cost breakdowns once confirmed, or arrange a call with people who have met these students directly.</p>
+      <div class="cta-divider"></div>
+      <div class="cta-name">Darrell Ong</div>
+      <div class="cta-role">Independent Connector &amp; Missions Mobiliser · Singapore</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>From Village to Varsity · Mae Sai Field Report 2026 · Curated by Darrell Ong · For prospective partners — please handle with discretion</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.07 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
